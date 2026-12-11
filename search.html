@@ -1,11 +1,144 @@
+
 ---
 layout: default
 title: Search
 permalink: /search
 sitemap: false
 ---
+
 <meta name="robots" content="noindex">
-<div class="post-filter-message"><div class="post-filter-description"><span class="search-label">Search results</span></div></div>
-<!-- GANTI CX_MILIK_ANDA dengan ID mesin pencari Anda dari https://programmablesearchengine.google.com -->
-<script async src="https://cse.google.com/cse.js?cx=CX_MILIK_ANDA"></script>
+
+<div class="post-filter-message">
+  <div class="post-filter-description">
+    <span class="search-label">Search results</span>
+  </div>
+</div>
+
+<!-- Google Programmable Search Engine -->
+<script async src="https://cse.google.com/cse.js?cx=d1bdd361602674021"></script>
+
 <div class="gcse-searchresults-only"></div>
+<div class="gsc-cursor"></div>
+
+<!-- Search History -->
+<div id="search-history">
+  <h3>Search Result</h3>
+  <ul id="search-history-list"></ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Mengatur tampilan Google Search
+  function customizeSearch() {
+    var gscWrappers = document.querySelectorAll('.gsc-wrapper');
+
+    gscWrappers.forEach(function (wrapper) {
+      wrapper.classList.add('search-custom-wrapper');
+    });
+  }
+
+  // Search History
+  var searchHistoryList = document.getElementById('search-history-list');
+
+  function addSearchToHistory(query) {
+    if (!query || !query.trim()) return;
+
+    var li = document.createElement('li');
+    li.textContent = query.trim();
+
+    searchHistoryList.appendChild(li);
+  }
+
+  // Mendeteksi pencarian
+  document.addEventListener('submit', function (event) {
+    if (event.target.classList.contains('gsc-search-box')) {
+      var searchInput = event.target.querySelector('.gsc-input');
+
+      if (searchInput) {
+        addSearchToHistory(searchInput.value);
+      }
+    }
+  });
+
+  // Memantau perubahan hasil pencarian Google
+  var observer = new MutationObserver(function () {
+    customizeSearch();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  customizeSearch();
+
+});
+</script>
+
+<style>
+/* Google Search Layout */
+.gsc-result-info-container {
+  display: none !important;
+}
+
+.gsc-positioningWrapper {
+  display: none !important;
+}
+
+.gsc-wrapper {
+  display: block !important;
+}
+
+.gsc-results .gsc-thumbnail-inside {
+  display: block;
+  width: 100%;
+}
+
+.gsc-webResult.gsc-result,
+.gsc-imageResult-classic,
+.gsc-webResult.gsc-imageResult {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.gsc-webResult.gsc-result .gs-title {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.gsc-thumbnail-inside img {
+  display: none !important;
+}
+
+.gs-bidi-start-align.gs-visibleUrl.gs-visibleUrl-long {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.gsc-webResult .gsc-result {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Search History */
+#search-history {
+  margin-top: 20px;
+}
+
+#search-history h3 {
+  margin-bottom: 10px;
+}
+
+#search-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#search-history-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+</style>
