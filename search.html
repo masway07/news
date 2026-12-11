@@ -161,4 +161,114 @@ document.addEventListener('DOMContentLoaded', function () {
   border-bottom: 1px solid #ddd;
 }
 
+/* Batasi Google Custom Search agar mengikuti lebar konten tema */
+#custom-search-results {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Cegah elemen Google CSE melewati kontainer */
+#custom-search-results *,
+#custom-search-results *::before,
+#custom-search-results *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Batasi wrapper Google Search */
+#custom-search-results .gcse-searchresults-only,
+#custom-search-results .gsc-control-cse,
+#custom-search-results .gsc-control-wrapper-cse,
+#custom-search-results .gsc-control-wrapper-cse *,
+#custom-search-results .gsc-results-wrapper-overlay,
+#custom-search-results .gsc-results-wrapper-visible,
+#custom-search-results .gsc-wrapper,
+#custom-search-results .gsc-results,
+#custom-search-results .gsc-expansionArea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Hasil pencarian */
+#custom-search-results .gsc-webResult,
+#custom-search-results .gsc-result,
+#custom-search-results .gsc-imageResult {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+/* Judul dan URL */
+#custom-search-results .gs-title,
+#custom-search-results .gs-title *,
+#custom-search-results .gs-visibleUrl,
+#custom-search-results .gs-snippet {
+  max-width: 100% !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Form pencarian */
+#custom-search-results .gsc-control-cse,
+#custom-search-results .gsc-search-box,
+#custom-search-results .gsc-input-box,
+#custom-search-results table {
+  max-width: 100% !important;
+}
+
+/* Hilangkan elemen yang tidak diperlukan */
+#custom-search-results .gsc-result-info-container,
+#custom-search-results .gsc-positioningWrapper {
+  display: none !important;
+}
+
+/* Search History */
+#search-history {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#search-history-list {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#search-history-list li {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #custom-search-results {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  #custom-search-results .gsc-control-cse {
+    padding: 0 !important;
+  }
+
+  #custom-search-results .gsc-table-result {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
 </style>
