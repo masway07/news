@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<div class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a href="/" itemprop="item" title="Home"><meta content="1" itemprop="position"><span itemprop="name">Home</span></a></span>
+  {% for t in page.tags %} / <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta content="{{ forloop.index | plus: 1 }}" itemprop="position"><a href="/search?q={{ t | uri_escape }}" itemprop="item" rel="nofollow"><span itemprop="name">{{ t }}</span></a></span>{% endfor %}
+</div>
+<div class="blog-posts hfeed content-single">
+  <article class="post-outer-single"><div class="post-content">
+    <h1 class="post-title entry-title">{{ page.title }}</h1>
+    <div class="post-info">
+      <span class="author-info">By {{ site.author.name }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+    </div>
+    <div class="post-body post-body-artikel">
+      {% if page.image %}<img class="post-hero" src="{{ page.image }}" alt="{{ page.title | escape }}" width="800" height="450">{% endif %}
+      {{ content }}
+    </div>
+
+    <div id="share-container">
+      <div class="share-title"><span class="share-this-pleaseeeee">Share this</span></div>
+      <div id="share">
+        <a class="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | uri_escape }}">Facebook</a>
+        <a class="twitter" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | uri_escape }}&text={{ page.title | uri_escape }}">Twitter</a>
+        <a class="whatsapp" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text={{ page.title | uri_escape }}%20{{ page.url | absolute_url | uri_escape }}">WhatsApp</a>
+        <a class="telegram" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ page.url | absolute_url | uri_escape }}&text={{ page.title | uri_escape }}">Telegram</a>
+        <a class="linkedin" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}">LinkedIn</a>
+      </div>
+    </div>
+
+    {% assign related = site.posts | where_exp: "p", "p.url != page.url" | slice: 0, 4 %}
+    {% if related.size > 0 %}
+    <div id="related-posts">
+      <div class="normalwidget-title"><h3 class="title">Related Posts</h3></div>
+      <ul>{% for p in related %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div></article>
+  <div class="blog-pager container" id="blog-pager">
+    {% if page.previous %}<a class="blog-pager-newer-link" href="{{ page.previous.url }}" title="{{ page.previous.title | escape }}">Newer</a>{% endif %}
+    {% if page.next %}<a class="blog-pager-older-link" href="{{ page.next.url }}" title="{{ page.next.title | escape }}">Older</a>{% endif %}
+  </div>
+</div>

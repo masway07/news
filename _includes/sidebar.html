@@ -1,0 +1,23 @@
+<aside class="sidebar" id="sidebar-wrap"><div class="sidebar-sticky section" id="sidebar-sticky">
+  <div class="widget Profile" id="Profile1">
+    <div class="normalwidget-title"><h2 class="title">Penulis</h2></div>
+    <div class="widget-content individual"><div class="profile-info">
+      <span class="profile-link-author">{{ site.author.name }}</span>
+      <div class="profile-textblock">{{ site.author.about }}</div>
+    </div></div>
+  </div>
+  <div class="widget" id="RecentPosts">
+    <div class="normalwidget-title"><h2 class="title">Recent Posts</h2></div>
+    <div class="widget-content"><ul>
+      {% for p in site.posts limit:6 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}
+    </ul></div>
+  </div>
+  {% if site.tags.size > 0 %}
+  <div class="widget" id="Labels">
+    <div class="normalwidget-title"><h2 class="title">Labels</h2></div>
+    <div class="widget-content"><ul>
+      {% for tag in site.tags %}<li><a href="/search?q={{ tag[0] | uri_escape }}">{{ tag[0] }}</a> ({{ tag[1].size }})</li>{% endfor %}
+    </ul></div>
+  </div>
+  {% endif %}
+</div></aside>

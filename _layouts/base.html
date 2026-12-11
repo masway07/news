@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<script>try{if(localStorage.getItem("mode")==="darkmode")document.body.classList.add("darkmode")}catch(e){}</script>
+<a aria-label="Skip to main content" class="skip-to-content-link skip-to-link" href="#main-content">Skip to content</a>
+<a aria-label="Skip to sidebar" class="skip-to-sidebar-link skip-to-link" href="#sidebar-wrap">Skip to sidebar</a>
+<a aria-label="Skip to footer" class="skip-to-footer-link skip-to-link" href="#footer-outer">Skip to footer</a>
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+<a aria-label="Go To Top" href="#" id="goTop"> </a>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

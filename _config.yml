@@ -1,0 +1,28 @@
+title: AFGHANISTANWATCH.COM
+description: Deskripsi blog Anda
+url: "https://domainanda.com"   # ganti dengan domain Anda (tanpa garis miring di akhir)
+baseurl: ""
+lang: en
+timezone: Asia/Jakarta
+
+author:
+  name: Admin
+  about: Tulis deskripsi singkat penulis di sini.
+
+# URL gaya Blogspot: /2026/12/judul-post.html
+permalink: /:year/:month/:title.html
+excerpt_separator: "<!--more-->"
+
+paginate: 10
+paginate_path: "/page:num/"
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-paginate
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock

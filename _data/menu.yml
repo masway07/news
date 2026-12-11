@@ -1,0 +1,11 @@
+# Menu navigasi (sama dengan menu template Blogger Anda). Edit/hapus sesuai kebutuhan.
+- title: Movie
+  url: /search?q=movie
+- title: YTMP3
+  url: /search?q=ytmp3
+- title: Jewelry
+  url: /search?q=Jewelry
+- title: Dress
+  url: /search?q=Dress
+- title: Sport
+  url: /search?q=Sport
