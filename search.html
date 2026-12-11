@@ -1,11 +1,3 @@
-
----
-layout: default
-title: Search
-permalink: /search
-sitemap: false
----
-
 <meta name="robots" content="noindex">
 
 <div class="post-filter-message">
@@ -14,74 +6,100 @@ sitemap: false
   </div>
 </div>
 
-<!-- Google Programmable Search Engine -->
+<!-- Google Custom Search -->
 <script async src="https://cse.google.com/cse.js?cx=d1bdd361602674021"></script>
 
-<div class="gcse-searchresults-only"></div>
-<div class="gsc-cursor"></div>
+<div id="custom-search-results">
 
-<!-- Search History -->
-<div id="search-history">
-  <h3>Search Result</h3>
-  <ul id="search-history-list"></ul>
+  <div class="gcse-searchresults-only"></div>
+
+  <!-- Search History -->
+  <div id="search-history">
+    <h3>Search History</h3>
+    <ul id="search-history-list"></ul>
+  </div>
+
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Mengatur tampilan Google Search
-  function customizeSearch() {
-    var gscWrappers = document.querySelectorAll('.gsc-wrapper');
+  var historyList = document.getElementById('search-history-list');
+  var historyKey = 'googleSearchHistory';
 
-    gscWrappers.forEach(function (wrapper) {
-      wrapper.classList.add('search-custom-wrapper');
+  // Memuat riwayat pencarian
+  function loadHistory() {
+    var history = JSON.parse(
+      localStorage.getItem(historyKey) || '[]'
+    );
+
+    historyList.innerHTML = '';
+
+    history.forEach(function (query) {
+      var li = document.createElement('li');
+      li.textContent = query;
+      historyList.appendChild(li);
     });
   }
 
-  // Search History
-  var searchHistoryList = document.getElementById('search-history-list');
+  // Menyimpan riwayat pencarian
+  function saveHistory(query) {
+    query = query.trim();
 
-  function addSearchToHistory(query) {
-    if (!query || !query.trim()) return;
+    if (!query) return;
 
-    var li = document.createElement('li');
-    li.textContent = query.trim();
+    var history = JSON.parse(
+      localStorage.getItem(historyKey) || '[]'
+    );
 
-    searchHistoryList.appendChild(li);
+    history = history.filter(function (item) {
+      return item.toLowerCase() !== query.toLowerCase();
+    });
+
+    history.unshift(query);
+
+    history = history.slice(0, 10);
+
+    localStorage.setItem(
+      historyKey,
+      JSON.stringify(history)
+    );
+
+    loadHistory();
   }
 
-  // Mendeteksi pencarian
+  // Mendeteksi submit pencarian Google
   document.addEventListener('submit', function (event) {
-    if (event.target.classList.contains('gsc-search-box')) {
-      var searchInput = event.target.querySelector('.gsc-input');
 
-      if (searchInput) {
-        addSearchToHistory(searchInput.value);
+    if (
+      event.target.matches('.gsc-search-box') ||
+      event.target.matches('.gsc-search-box form') ||
+      event.target.classList.contains('gsc-search-box-form')
+    ) {
+      var input = event.target.querySelector('.gsc-input');
+
+      if (input) {
+        saveHistory(input.value);
       }
     }
-  });
 
-  // Memantau perubahan hasil pencarian Google
-  var observer = new MutationObserver(function () {
-    customizeSearch();
-  });
+  }, true);
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
-
-  customizeSearch();
+  loadHistory();
 
 });
 </script>
 
 <style>
-/* Google Search Layout */
-.gsc-result-info-container {
-  display: none !important;
+
+/* Google Search Results */
+
+#custom-search-results {
+  display: block;
+  width: 100%;
 }
 
+.gsc-result-info-container,
 .gsc-positioningWrapper {
   display: none !important;
 }
@@ -123,8 +141,9 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 
 /* Search History */
+
 #search-history {
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
 #search-history h3 {
@@ -141,4 +160,5 @@ document.addEventListener('DOMContentLoaded', function () {
   padding: 8px 0;
   border-bottom: 1px solid #ddd;
 }
+
 </style>
